@@ -1,0 +1,328 @@
+/* Desktop workstation chrome */
+:root{--ofLine:color-mix(in srgb,var(--stroke),var(--bg) 26%);--ofMenu:color-mix(in srgb,var(--bg),var(--panel) 40%);--ofShine:linear-gradient(180deg,#ffffff06,#ffffff00);--ofRadius:7px;--ofAccent:color-mix(in srgb,var(--green) 15%,transparent);--ofEase:cubic-bezier(.16,.87,.29,1)}
+:root[data-theme=audacity]{--ofMenu:var(--panel);--ofShine:linear-gradient(#fff5,transparent)}
+:root[data-width=narrow]{--left:198px;--right:232px}
+:root[data-width=wide]{--left:clamp(210px,19.5vw,328px);--right:clamp(248px,23vw,370px)}
+body:has(#ofBar){grid-template-rows:29px 62px minmax(0,1fr) 32px}
+.ofNoBar body:has(#ofBar){grid-template-rows:62px minmax(0,1fr) 32px}
+.ofNoBar #ofBar{display:none}
+#ofBar{display:flex;align-items:center;background:var(--ofMenu);border-bottom:1px solid var(--ofLine);padding:0 12px 0 7px;gap:2px}
+#ofBar button{font-size:12px;min-height:23px;height:23px;padding:0 10px;font-weight:510;border-radius:4px;color:var(--dim)}
+#ofBar button:is(:hover,.on){background:var(--surface);color:var(--text)}
+#ofBar button.on{box-shadow:inset 0 -2px var(--green)}
+.ofEdition{font:650 10px var(--mono);letter-spacing:1.55px;color:var(--dim);padding:0 10px 0 2px;border-right:1px solid var(--stroke)}
+#ofBar #ofAudio{font:11px var(--mono);padding-right:5px}
+#ofAudio i{width:6px;height:6px;border-radius:50%;background:#79daa7}
+.ofPlaying #ofAudio i{background:var(--green)}
+.ofRecording #ofAudio i{background:#ff6574}
+header{background:var(--ofShine),var(--panel);border-bottom-color:var(--ofLine);box-shadow:0 1px 5px #0001;gap:10px}
+header .brand{gap:9px}
+header .brand small{font-size:10px;letter-spacing:.55px}
+header .hat{background:linear-gradient(135deg,#fff1d2,#ffcc95);border-radius:11px;box-shadow:inset 0 0 0 1px #fff3,0 2px 6px #0002}
+.brand:hover{background:none}
+.project #file{font-size:13px;border:1px solid var(--stroke);border-radius:var(--ofRadius);padding:0 9px;background:var(--bg);height:34px}
+.project #file:hover{border-color:var(--border2)}
+.project #file #title{font-weight:550}
+.controls{padding:3px;background:var(--ofMenu);border:1px solid var(--stroke);border-radius:11px;gap:3px}
+.controls button{height:34px;width:34px}
+.controls #play{border-radius:7px;height:34px;width:43px;margin:0}
+.controls #record{background:#f0566413}
+.controls #record.on{background:#f0566430}
+.ofPlaying .controls #play{background:#6fe1a9;color:#122c20}
+.ofGlow .controls #play{box-shadow:inset 0 1px 0 #ffffff35,0 2px 9px var(--ofAccent)}
+.ofGlow.ofPlaying .controls #play{box-shadow:inset 0 1px 0 #ffffff42,0 0 14px #6fe1a934}
+.ofGlow.ofRecording .controls #record{box-shadow:0 0 14px #fb485352}
+#position{font-size:17px;font-weight:550;letter-spacing:.4px}
+#position span{color:var(--green)}
+#bpm{color:var(--green);font-weight:600}
+header .readout,#ofScope{height:42px;border-radius:8px;box-shadow:inset 0 2px 7px #0002}
+#ofScope{height:42px;width:clamp(80px,8.5vw,150px);background:var(--bg);min-width:0;border:1px solid var(--stroke);padding:4px 6px;overflow:hidden}
+#ofScope:hover{border-color:var(--green)}
+#ofScope canvas{height:100%;width:100%;display:block}
+[data-scope=off] #ofScope{display:none}
+.actions button{border-radius:7px}
+.actions .swatch{background:conic-gradient(#ffbd71 0 25%,#ec7ca8 50%,#9fb5fa 75%,#95efca);box-shadow:inset 0 0 0 1px #ffffff42,0 0 0 2px var(--stroke)}
+.actions #styles:hover .swatch{rotate:135deg}
+button.primary{box-shadow:inset 0 1px #ffffff2e,0 2px 5px #0001}
+button.line{background-image:var(--ofShine)}
+button:is(.line,.primary):hover{filter:brightness(1.08)}
+button:focus-visible,select:focus-visible,input:focus-visible,.track:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+#menu{padding:6px;min-width:218px;background:color-mix(in srgb,var(--panel),var(--surface) 30%);box-shadow:0 22px 65px #0005,0 6px 15px #0002;border-color:var(--border2);max-height:calc(100vh - 16px);overflow:auto}
+#menu button{font-weight:500;min-height:33px;padding:0 11px 0 9px}
+#menu button svg{color:var(--dim)}
+#menu button:hover,#menu button:focus-visible{background:var(--ofAccent);outline:0}
+#menu button:is(:hover,:focus-visible) svg{color:var(--green)}
+#menu hr{margin:5px 8px}
+#menu span{font-size:11px}
+#overlay{background:color-mix(in srgb,var(--bg) 42%,#080c1555);backdrop-filter:blur(4px)}
+#dialog{border-color:var(--border2);border-radius:14px;box-shadow:0 28px 99px #0205086b,0 8px 26px #0002}
+#dialog .libHead{padding:16px 21px 14px}
+#dialog .libHead h2{font-size:19px;font-weight:650}
+#dialog .libHead #close{background:var(--surface);border:1px solid var(--stroke);border-radius:50%;width:28px;height:28px;min-width:28px;min-height:28px}
+#dialog .libHead #close:hover{background:#da3f56;color:white;border-color:#da3f56}
+#dialog .libfoot{background:color-mix(in srgb,var(--panel),var(--surface) 38%);min-height:59px;padding:12px 20px}
+#toast{font-size:12px;font-weight:560;background:var(--panel);border-radius:8px;border-color:var(--border2);border-left:3px solid var(--green)}
+/* Track strip, rack and inspector */
+#left,#inspector{background:var(--panel)}
+.panelHead,.viewbar{height:49px}
+.panelHead b{font-size:13px;font-weight:640;letter-spacing:.05px}
+.panelHead{background:var(--ofShine)}
+#tracks{padding:8px}
+#tracks .track{border-radius:8px;margin:0 0 4px;min-height:62px;padding:11px 8px 12px;border:1px solid var(--ofLine);background:color-mix(in srgb,var(--surface) 52%,transparent);gap:9px}
+#tracks .track:hover{background:var(--surface);border-color:var(--border2)}
+#tracks .track.current{background:linear-gradient(95deg,color-mix(in srgb,var(--c) 12%,var(--panel)),color-mix(in srgb,var(--c) 4%,var(--surface)));border-color:color-mix(in srgb,var(--c) 38%,var(--panel))}
+#tracks .track.current:before{width:3px;height:27px}
+#tracks .tile{height:33px;width:33px;border-radius:7px}
+#tracks .tile svg{width:18px}
+#tracks .track .mini{bottom:6px;left:51px;right:9px;height:2px;background:var(--ofLine);overflow:hidden}
+#tracks .labels span{margin-top:3px}
+#tracks .labels b{font-size:12.5px}
+#tracks .ms button{border-radius:5px;min-width:19px}
+#tracks .ms button:hover{border-color:var(--faint)}
+.leftFoot{padding:9px 10px 10px;max-height:57%;overflow:auto;flex-shrink:0;background:linear-gradient(180deg,#ffffff03,transparent)}
+.leftFoot button,.leftFoot .instBar button{height:32px;min-height:29px;font-size:12px}
+.leftFoot .instBar{margin:0 0 6px;border-radius:7px}
+.leftFoot .instBar button{height:34px}
+.leftFoot .instBar button svg{margin:0}
+.leftFoot button:hover svg:last-child{color:var(--green)}
+.leftFoot button:is(#grooveLab,#plugins) svg:first-child{color:var(--green)}
+[data-browser=short] .leftFoot>button:is(#keyshelf,#gameSounds,#fonts,#makeVoice){display:none}
+#workspace .viewbar{background:var(--panel);padding:0 11px;gap:10px}
+#workspace #views{height:34px;border:1px solid var(--stroke);background:var(--bg);border-radius:7px;padding:2px;gap:2px;min-width:0}
+#views button{height:100%;min-height:0;gap:7px;border-radius:5px;font-size:12px;padding:0 12px}
+#views button.on{background:var(--surface);box-shadow:inset 0 1px #ffffff0f,0 1px 3px #0002;color:var(--text)}
+#views button.on svg{color:var(--green)}
+#views button.on:after{display:none}
+.trackTabs{height:38px;gap:5px;padding:4px 9px 0}
+.trackTab{border-radius:6px 6px 0 0}
+.trackTab button:first-child{gap:6px}
+.trackTab button span{max-width:105px}
+.trackTab button:first-child{cursor:grab}
+.trackTab button:first-child:active{cursor:grabbing}
+.trackTab.chosen{box-shadow:inset 0 2px var(--tc);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 9%,var(--surface)),var(--surface))}
+#findAction,#rackButton,#desk{font-size:11.5px;border-radius:5px;min-height:24px;height:26px;gap:4px}
+#desk svg,#rackButton svg,#findAction svg{width:14px}
+#findAction{background:var(--surface);border-color:var(--border2);color:var(--text)}
+#findAction svg{color:var(--green)}
+#findAction:hover{border-color:var(--green)}
+#toolbar{background:var(--ofShine),var(--surface);height:43px;padding:0 10px}
+#toolbar .tools{padding:2px;background:var(--bg);border-radius:6px;gap:2px}
+#toolbar .tools button{height:27px;min-height:27px;min-width:29px}
+#toolbar .tools button.on{color:var(--onaccent);background:var(--green)}
+#toolbar .snap{background:var(--panel);border:1px solid var(--border2);border-radius:6px;padding:0 3px 0 8px}
+#toolbar .snap select{font:12px var(--mono)}
+#inspector .sub{padding:13px 15px}
+#inspector .patch{border-radius:8px;border-color:var(--border2);height:118px}
+#inspector .patch button{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+#inspector #replace{border-radius:7px;font-size:12.5px}
+#inspector .instTitle{margin-bottom:10px}
+#inspector .param{margin-top:10px}
+#inspector .knob small{font-size:11px}
+#inspector .knob:hover output{color:var(--text)}
+.knob:hover svg{filter:brightness(1.15)}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 1px 3px #0004}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 16%,transparent)}
+.strip{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--surface)) 0%,var(--panel) 44%,var(--surface));border-radius:7px;box-shadow:0 5px 15px #0001}
+.strip .vu{width:10px;border-radius:3px;box-shadow:0 0 0 2px var(--bg)}
+.strip .fader input::-webkit-slider-thumb{border:1px solid var(--faint);box-shadow:0 3px 6px #0003,inset 0 1px #fff4}
+.strip .fader input{width:7px}
+#rackScroll{border:1px solid var(--stroke)}
+.ofGlow #rack .filled,.ofGlow .pad.lit{box-shadow:inset 0 1px #ffffff4a,0 2px 6px #0002}
+.ofGlow .track.current .tile,.ofGlow button.primary{box-shadow:inset 0 1px #ffffff2b,0 2px 9px var(--ofAccent)}
+#guide.ofIntro{background:var(--ofAccent);height:24px;min-height:24px;border:1px solid color-mix(in srgb,var(--green) 30%,transparent);padding:0 10px}
+footer{padding-left:9px}
+.compact #inspector .sub{padding-block:8px}
+.compact #inspector .patch{height:98px}
+.compact #tracks .track{min-height:51px;padding-block:6px 10px}
+.compact .leftFoot button{min-height:24px;height:26px}
+.compact #toolbar{height:38px}
+@media(min-width:1650px) and (min-height:900px){
+ #tracks .track{min-height:68px}
+ .leftFoot>button{height:36px;font-size:13px}
+ #inspector .sub{padding:16px 19px}
+ #inspector .patch{height:133px}
+}
+@media(max-width:1439px){
+ #ofScope{display:none}
+ #workspace .viewbar{gap:5px;padding:0 8px}
+ #views button{padding:0 10px}
+}
+@media(max-width:1320px){
+ header{gap:7px;padding:0 10px}
+ #position{font-size:15px;letter-spacing:0;padding:0 9px}
+ .controls{gap:2px}
+ .controls button{width:30px}
+ .controls #play{width:39px}
+ #toolbar button span{display:none}
+ #toolbar{padding-inline:7px;gap:3px}
+ #tracks .track{gap:7px}
+ #inspector .sub{padding-inline:12px}
+ #inspector .knob{min-width:40px}
+ #inspector .knob svg{width:39px}
+ #views button{padding:0 8px}
+}
+@media(max-width:1170px){
+ #workspace .viewbar{padding:0 5px;gap:3px}
+ #views button{padding:0 7px;font-size:11.5px}
+ #views button svg{display:none}
+ .controls button{width:28px}
+ .controls #play{width:37px}
+ .project #file{padding:0 6px}
+ #toolbar .vr{margin:0 3px}
+ #tracks .track{gap:5px;padding-inline:5px}
+ #tracks .track .mini{left:41px}
+ #tracks .tile{width:29px}
+}
+@media(max-width:1020px){
+ :root[data-width]{--left:182px;--right:215px}
+ header{gap:3px;padding:0 6px}
+ .controls{gap:0}
+ #position{font-size:13px;padding:0 5px}
+ #tracks .tile{width:24px}
+ #tracks .track .mini{left:34px}
+ #inspector .sub{padding-inline:9px}
+ #inspector .knob{min-width:35px}
+ #inspector .knob svg{width:36px}
+ #toolbar{gap:0;padding-inline:3px}
+ #toolbar .tools{gap:0}
+ #toolbar button{min-width:24px;padding:0 4px}
+ #toolbar .snap{padding-left:4px}
+ #toolbar .snap select{padding-inline:1px}
+ #toolbar .tools button{min-width:24px}
+ #toolbar .vr{margin-inline:2px}
+ #toolbar button svg{width:15px}
+ .leftFoot .instBar button{padding:0 3px;font-size:11px;gap:4px}
+ .leftFoot{padding:6px}
+ #hint,#help span{display:none}
+}
+@media(max-height:790px){
+ body:has(#ofBar){grid-template-rows:26px 54px minmax(0,1fr) 29px}
+ .ofNoBar body:has(#ofBar){grid-template-rows:54px minmax(0,1fr) 29px}
+ .panelHead,.viewbar{height:42px}
+ #toolbar{height:39px}
+ .trackTabs{height:35px}
+ .trackTab button{height:31px}
+ #tracks .track{min-height:53px;padding-block:8px 10px}
+ .leftFoot{padding-block:6px}
+ .leftFoot button,.leftFoot .instBar button{height:26px;min-height:24px}
+ #inspector .patch{height:99px}
+ #inspector .sub{padding-block:9px}
+ #inspector .knob svg{height:37px}
+ #inspector .instTitle{margin-bottom:6px}
+ #inspector .param{margin-top:8px}
+ #inspector .osc{margin-top:5px}
+}
+@media(max-height:675px){
+ .leftFoot button,.leftFoot .instBar button{height:24px;min-height:21px}
+ .leftFoot .instBar{margin-bottom:3px}
+ .leftFoot{padding-block:4px}
+ #tracks .track{min-height:46px;padding-block:5px 7px}
+ #tracks .mini{display:none}
+}
+
+/* Project hub, interactive reference and control preferences */
+#dialog:has(.ofSettings){width:min(830px,92vw)}
+.ofSettings{padding:0 20px 10px}
+.ofSettings nav{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--stroke);border-radius:8px}
+.ofSettings nav button{flex:1;min-width:0;font-size:12px;min-height:34px}
+.ofSettings nav button.on{background:var(--surface);box-shadow:0 1px 5px #0001}
+.ofSettings section{padding:10px 0 2px}
+.ofSettings .themegrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:6px 0 13px}
+.ofSettings .themegrid button{font-size:11.5px;gap:7px;padding:5px 5px 8px;line-height:1.15;border-radius:7px}
+.ofSettings .themegrid button:hover{border-color:var(--green)}
+.ofSettings .themegrid button.chosen{box-shadow:0 0 0 1px var(--green)}
+.ofSettings .miniTheme{height:57px;width:100%;border-radius:5px}
+.ofSettings .miniTheme i{height:7%}
+.ofSettings .pref{min-height:45px;padding:6px 5px;color:var(--text);font-size:13px;border-color:var(--ofLine)}
+.ofSettings .pref:first-child{border-top:none}
+.ofSettings .pref>span{display:flex;flex-direction:column;align-items:flex-start;font-size:13px;gap:4px;font-weight:550;flex:1}
+.ofSettings .pref small,.ofSettings .pref small#portText{font-size:11.5px;color:var(--dim);font-weight:420}
+.ofSettings .pref output{font:12px var(--mono);width:38px;text-align:right}
+.ofSettings select{max-width:245px;min-width:150px;padding:6px 9px;border-radius:6px}
+.ofSettings input[type=checkbox]{appearance:none;display:inline-block;width:35px;height:20px;position:relative;background:var(--surface);border:1px solid var(--border2);border-radius:20px;margin:0}
+.ofSettings input[type=checkbox]:before{position:absolute;content:"";left:3px;top:2px;height:14px;width:14px;border-radius:50%;background:var(--dim);box-shadow:0 1px 4px #0002}
+.ofSettings input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+.ofSettings input[type=checkbox]:checked:before{translate:13px;background:var(--onaccent)}
+.ofSettings .accentSet,.ofSettings .tones{display:flex;align-items:center;gap:7px}
+.ofSettings .tones{padding:11px 5px 17px}
+.ofSettings .tones button{flex:1;height:52px;font-size:12px}
+.ofSettings .tones button.on{background:var(--tint);border-color:var(--green)}
+.accentSet button{border:2px solid var(--panel);border-radius:50%;min-height:24px;width:24px;height:24px;min-width:24px;padding:0}
+.accentSet button:hover{box-shadow:0 0 0 1px var(--text)}
+.accentSet input[type=color]{height:28px;width:40px;padding:0;background:var(--bg);border:1px solid var(--border2);border-radius:6px}
+.ofSettings #testClick,.ofSettings [data-pane=input] .row{margin:10px 0}
+#dialog:has(.tourGrid){width:min(750px,92vw)}
+.tourGrid{display:grid;grid-template-columns:198px 1fr;gap:22px;padding:0 20px 18px}
+.tourGrid nav{display:flex;flex-direction:column;background:var(--bg);border-radius:9px;padding:5px;gap:2px;max-height:58vh;overflow:auto}
+.tourGrid nav button{font-size:12px;justify-content:flex-start;gap:9px;min-height:31px;padding:0 9px}
+.tourGrid nav .on{background:var(--tint);box-shadow:inset 2px 0 var(--green)}
+.tourGrid .lesson{padding:5px 4px 0;align-self:center}
+.tourGrid .lesson .tourArt{height:106px;display:flex;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at center,var(--ofAccent),transparent 85%),repeating-linear-gradient(90deg,transparent 0 27px,var(--ofLine) 27px 28px),repeating-linear-gradient(0deg,transparent 0 17px,var(--ofLine) 17px 18px),var(--bg);border:1px solid var(--ofLine);border-radius:8px;color:var(--green)}
+.tourGrid .tourArt kbd{font:600 14px var(--mono);padding:9px 13px;background:var(--surface);color:var(--text);border:1px solid var(--border2);border-bottom-width:3px;border-radius:7px}
+.tourGrid .lesson h2{margin-top:17px;font-size:24px}
+.tourGrid .lesson p{min-height:72px;margin:9px 0 13px;font-size:14px}
+.tourGrid .lesson button{height:36px}
+.ofTap{padding:0 21px 20px;text-align:center;color:var(--dim)}
+#ofTapPad{width:100%;padding:23px;display:flex;flex-direction:column;background:radial-gradient(ellipse at center,var(--ofAccent),transparent 99%),var(--bg);box-shadow:inset 0 0 0 1px var(--stroke);margin-bottom:13px}
+#ofTapPad b{font:700 45px var(--mono);color:var(--green)}
+#ofTapPad small{font-size:10px;letter-spacing:1.3px}
+#ofTapPad:active{background:var(--tint)}
+.mast{background:radial-gradient(ellipse at 86% 60%,var(--ofAccent),transparent 62%),linear-gradient(115deg,var(--surface),var(--bg));padding:23px 26px}
+.mast h2{font-size:30px}
+.mast>div{z-index:1}
+.mast img{width:220px;right:26px;margin-top:8px;pointer-events:none}
+.mast:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mask-image:linear-gradient(90deg,transparent 35%,#000);background:repeating-linear-gradient(90deg,transparent 0 29px,var(--stroke) 29px 30px),repeating-linear-gradient(0deg,transparent 0 17px,var(--stroke) 17px 18px)}
+.mast img{z-index:1}
+.launch button{border-radius:8px;gap:11px;padding:13px}
+.launch button svg{color:var(--green)}
+.launch button:hover small{color:var(--text)}
+@media(max-height:700px){
+ .tourGrid nav button{min-height:27px}
+ .tourGrid .lesson .tourArt{height:78px}
+ .ofSettings .pref{min-height:39px}
+ .ofSettings nav button{min-height:28px}
+ .ofSettings .miniTheme{height:42px}
+ .mast{padding-block:12px}
+ .launch{gap:7px;margin-top:10px}
+ .launch button{padding:9px}
+}
+@media(max-width:900px){
+ .ofSettings .themegrid button{padding-inline:3px;font-size:11px}
+ .tourGrid{grid-template-columns:182px 1fr;gap:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .swatch{transition:rotate .35s var(--ofEase)}
+ .ofSettings input[type=checkbox],.ofSettings input[type=checkbox]:before{transition:translate .18s var(--ofEase),background .18s}
+ .leftFoot button svg,.launch button svg,.tile svg,.shelfSound svg,.knob svg{transition:translate .17s var(--ofEase),scale .18s var(--ofEase),rotate .25s var(--ofEase),filter .17s}
+ .leftFoot>button:hover svg:last-child{translate:2px 0}
+ .launch button:hover>svg,.tile:hover svg,.shelfSound:hover svg{scale:1.12}
+ .track,.libitem,.strip,.trackTab,.launch button{transition:background-color .15s,border-color .17s,box-shadow .16s,translate .14s var(--ofEase)}
+ .track:hover,.launch button:hover{translate:0 -1px}
+ .ofGlow #tracks .track.current:before{box-shadow:0 0 8px var(--c)}
+ .ofGlow .patch:hover canvas{filter:brightness(1.13)}
+ .ofGlow .patch canvas{transition:filter .25s ease}
+ .ofSettings section:not([hidden]),.tourGrid .lesson,.launch{animation:ofLift .23s var(--ofEase)}
+ #menu:not([hidden]),#toast:not([hidden]),#drop:not([hidden])>div{animation:ofLift .17s var(--ofEase)}
+ .ofSpotlight{animation:ofPulse .8s 3}
+ .ofIntro{animation:ofPulse 1.65s 3}
+ .track.current:before{animation:ofCurrent .25s var(--ofEase)}
+ #views .on>svg,#toolbar button.on>svg,.ms .on,.pack .playPack:active{animation:ofSnap .17s var(--ofEase)}
+ .pad.lit:active,.rackRow .filled:active{scale:.88}
+ .ofGlow.ofRecording #ofAudio i{animation:ofLight 1.3s infinite}
+ .ofGlow.ofPlaying #position{transition:text-shadow .2s;text-shadow:0 0 14px var(--ofAccent)}
+ .ofSettings .chosen .miniTheme i,.trackTab.chosen .tile{animation:ofCurrent .2s var(--ofEase)}
+ #dialog .libHead #close svg{transition:rotate .22s}
+ #dialog .libHead #close:hover svg{rotate:90deg}
+}
+@keyframes ofPulse{0%,100%{box-shadow:0 0 0 0 transparent}45%{box-shadow:0 0 0 2px var(--green),0 0 16px var(--ofAccent)}}
+@keyframes ofSnap{0%{scale:.78}72%{scale:1.08}100%{scale:1}}
+@keyframes ofLight{50%{opacity:.42}}
+@keyframes ofCurrent{0%{transform:scaleY(.5);opacity:.2}100%{transform:scaleY(1);opacity:1}}
+@keyframes ofLift{0%{translate:0 5px;opacity:.42}100%{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ button:active{scale:1}
+}
+.quiet *,.quiet *:before,.quiet *:after{animation:none!important;transition:none!important}
+.quiet .track:hover,.quiet .launch button:hover,.quiet .leftFoot>button:hover svg:last-child{translate:0 0}
+.quiet .brand:hover img,.quiet #styles:hover .swatch,.quiet #close:hover svg{rotate:none!important}

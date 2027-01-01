@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>OpenFludio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="production.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="packs.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="grooves.css"><link rel="stylesheet" href="notes.css"><link rel="stylesheet" href="design.css"><script src="icons.js"></script>
+</head><body>
+<header>
+ <button class="brand" id="startHere" title="Start here • Projects, templates and first steps"><span class="hat"><img alt="" src="hat.png"></span><span>OpenFludio<small>Start here</small></span></button>
+ <div class="group project"><button id="file" title="Project menu"><span id="title"></span><i data-i="down"></i></button><button id="undo" title="Undo  ·  Ctrl Z"><i data-i="undo"></i></button><button id="redo" title="Redo  ·  Ctrl Y"><i data-i="redo"></i></button></div>
+ <div class="space"></div>
+ <div class="group controls">
+ <button id="home" title="Return to start  ·  Home"><i data-i="back"></i></button>
+ <button id="stop" title="Stop  ·  Enter"><i data-i="stop"></i></button>
+ <button id="play" title="Play or pause  ·  Space"></button>
+ <button id="record" title="Record keyboard or MIDI  ·  R"><i data-i="record"></i></button>
+ <button id="loop" title="Loop playback  ·  L"><i data-i="loop"></i></button>
+ <button id="metro" title="Metronome"><i data-i="metro"></i></button>
+ </div>
+ <div class="readout"><div id="position">001<span>.</span>1<span>.</span>01</div><div class="tempo"><input id="bpm" type="number" title="Tempo in beats per minute" min="10" max="500" step=".1"><small>BPM</small></div><button id="meter" title="Time signature"></button></div>
+ <div class="space"></div>
+ <div class="actions"><button id="styles" title="Style, interface sounds and MIDI"><b class="swatch"></b><span>Style</span></button><button id="import" class="line" title="Import MIDI, FL Studio, samples or SoundFonts"><i data-i="import"></i><span>Import</span><i data-i="down"></i></button><button class="line" id="save" title="Save project  ·  Ctrl S"><i data-i="save"></i></button><button id="export" class="primary"><i data-i="export"></i>Export<i data-i="down"></i></button></div>
+</header>
+<main>
+ <aside id="left">
+  <div class="panelHead"><b>Tracks</b><span id="count" class="count"></span><div class="space"></div><button id="add" class="line" title="Add track  ·  Ctrl T"><i data-i="plus"></i></button></div>
+  <div id="tracks"></div>
+  <div class="leftFoot"><div class="instBar"><button id="instpacks" title="Instruments, kits and SoundFonts"><i data-i="library"></i>INSTpacks</button><button id="newDrums" title="Open drum kits"><i data-i="drum"></i>Drums</button></div><button id="keyshelf"><i data-i="piano"></i>Pianos &amp; more<i data-i="right"></i></button><button id="grooveLab"><i data-i="mix"></i>Groove Lab<i data-i="right"></i></button><button id="gameSounds"><i data-i="drum"></i>Game audio<i data-i="right"></i></button><button id="packs"><i data-i="arrange"></i>Sample packs<i data-i="right"></i></button><button id="fonts"><i data-i="piano"></i>SoundFonts<i data-i="right"></i></button><button id="makeVoice"><i data-i="wave"></i>Create instrument<i data-i="right"></i></button><button id="sounds"><i data-i="library"></i>Sound library<i data-i="right"></i></button><button id="plugins"><i data-i="plug"></i>Plugins<i data-i="right"></i></button></div>
+ </aside>
+ <section id="workspace">
+  <div class="viewbar"><button id="collapse" title="Toggle tracks"><i data-i="left"></i></button><div id="views"><button data-view="roll"><i data-i="piano"></i>Piano roll</button><button data-view="arrange"><i data-i="arrange"></i>Arrangement</button><button data-view="steps"><i data-i="select"></i>Steps</button><button data-view="mix"><i data-i="mix"></i>Mixer</button></div><div class="space"></div>
+   <div id="zoomers"><button id="minus" title="Zoom out"><i data-i="minus"></i></button><input id="zoom" type="range" min="0" max="100" title="Horizontal zoom"><button id="plus" title="Zoom in"><i data-i="plus"></i></button></div><button id="expand" title="Toggle instrument panel"><i data-i="panel"></i></button>
+  </div>
+  <div class="trackTabs"><div id="openTracks" role="tablist"></div><button id="plusTab" title="Open a track or add an instrument" aria-label="Open track"><i data-i="plus"></i></button><button id="desk" title="Arrange windows and customize your workspace"><i data-i="panel"></i><span>Windows</span></button><button id="rackButton" title="Channel rack · F6"><i data-i="drum"></i><span>Rack</span></button><button id="findAction" title="Search actions and tracks · Ctrl K"><i data-i="search"></i><span>Ctrl K</span></button></div><div id="toolbar">
+    <div class="group tools"><button data-tool="draw" title="Draw & move  ·  P"><i data-i="pen"></i></button><button data-tool="select" title="Box select  ·  B"><i data-i="select"></i></button><button data-tool="erase" title="Erase  ·  V"><i data-i="erase"></i></button><button data-tool="split" title="Split note  ·  X"><i data-i="split"></i></button></div>
+    <div class="vr"></div><button id="noteTools" title="Piano roll tools · Stamps, scales, arpeggios, humanize"><i data-i="mix"></i><span>Tools</span></button><button id="duplicate" title="Duplicate selection or track notes  ·  Ctrl D"><i data-i="duplicate"></i></button>
+    <button id="quantize" title="Quantize to snap grid  ·  Q"><i data-i="quantize"></i><span>Quantize</span></button>
+    <div class="space"></div><button id="ghost" title="Show notes from other tracks"><i data-i="ghost"></i></button>
+    <div class="vr"></div><label class="snap"><i data-i="magnet"></i><select id="snap" title="Grid snap"><option value="1">1/4</option><option value=".5">1/8</option><option value=".3333333333333333">1/8 T</option><option selected value=".25">1/16</option><option value=".16666666666666666">1/16 T</option><option value=".125">1/32</option><option value=".0625">1/64</option><option value="0">Off</option></select></label>
+    <button id="fit" title="Fit all notes  ·  Z"><i data-i="fit"></i></button>
+  </div>
+  <div id="board"><canvas id="grid" tabindex="0"></canvas><div id="scroll"><div></div></div><div id="scrollY"><div></div></div></div>
+  <div id="steps" hidden></div><div id="mixer" hidden></div>
+ </section>
+ <aside id="inspector"></aside>
+</main>
+<footer><button id="guide" title="Open beginner guide"><i data-i="play"></i>First steps</button><button id="help" title="Shortcuts and help  ·  ?"><i data-i="keyboard"></i><span>Shortcuts</span></button><div class="vr"></div><span id="hint"></span><div class="space"></div><div id="noteCount"></div><div class="vr"></div><i data-i="speaker"></i><canvas id="levels" width="110" height="16"></canvas><input id="master" type="range" min="0" max="1.3" step=".01" title="Master volume"><span id="masterText"></span></footer>
+<div id="drop" hidden><div><i data-i="import"></i><b>Drop to open</b><span>MIDI, FL Studio, .forma, SoundFont, audio or instrument</span></div></div>
+<div id="menu" hidden></div><div id="overlay" hidden><section id="dialog"></section></div><div id="toast" hidden></div>
+<script src="edition.js"></script><script src="midi.js"></script><script src="audio.js"></script><script src="formats.js"></script><script src="studio.js"></script><script src="production.js"></script><script src="arranger.js"></script><script src="editor.js"></script><script src="ui.js"></script><script src="guide.js"></script><script src="drumdata.js"></script><script src="drums.js"></script><script src="instpacks.js"></script><script src="tracktabs.js"></script><script src="windows.js"></script><script src="rack.js"></script><script src="workspace.js"></script><script src="grooves.js"></script><script src="notes.js"></script><script src="design.js"></script><script src="app.js"></script><script src="plugins.js"></script>
+</body></html>

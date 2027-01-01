@@ -1,0 +1,22 @@
+#grooves{display:grid;grid-template-columns:162px 1fr;gap:18px;padding:12px 20px 20px;align-items:start}
+#genres{display:grid;gap:3px;max-height:clamp(290px,49vh,478px);overflow:auto;padding-right:5px}
+#genres button{display:flex;align-items:center;justify-content:space-between;font-size:12px;min-height:32px}
+#genres small{opacity:.73;font:11px Consolas}
+#genres .on,#patternPlay.live{background:var(--green);color:var(--onaccent)}
+.grooveBody{display:grid;min-width:0;gap:17px}
+.grooveBody p,#patternStatus{font-size:12px;color:var(--dim);line-height:1.55;margin:0}
+.grooveBody label{font-size:12px;display:flex;align-items:center;gap:6px}
+#grooveGrid{display:grid;gap:5px}
+#grooveGrid>div{display:grid;grid-template-columns:52px repeat(16,minmax(10px,1fr));align-items:center;gap:3px}
+#grooveGrid span{font-size:12px;font-weight:600;color:var(--pad)}
+#grooveGrid button{min-width:0;height:30px;padding:0;border-radius:4px;background:var(--surface);border:1px solid var(--stroke)}
+#grooveGrid button:nth-child(4n+2){border-left:2px solid var(--faint)}
+#grooveGrid button.filled{background:color-mix(in srgb,var(--pad) var(--vel),var(--surface));border-color:var(--pad)}
+#grooveGrid button:hover,#grooveGrid button.playing{outline:2px solid var(--text);outline-offset:-1px;transform:translateY(-2px)}
+.gSliders{display:grid;gap:11px}
+.gSliders label{display:grid;grid-template-columns:90px 1fr 48px;text-align:left}
+.gSliders output{text-align:right;font:12px Consolas;color:var(--green)}
+.packTabs{overflow-x:auto;flex-wrap:wrap}
+.packTabs button{flex:none}
+[data-edition="lite"] #gameSounds,[data-edition="lite"] #packs{display:none!important}
+#left .leftFoot{overflow:auto;max-height:51vh;flex-shrink:0}
