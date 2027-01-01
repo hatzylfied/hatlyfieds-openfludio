@@ -1,0 +1,25 @@
+/build/
+/dist/
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.pdb
+*.exe
+*.dll
+*.zip
+*.forma
+*.voice
+*.mid
+*.flp
+*.fsc
+*.sf2
+!src/Packs/piano.sf2
+!Library/Bright Upright.sf2
+/Personal/
+/Plugins/
+/MeowSynth/
+*.log
+.env*
+/verify-profile/

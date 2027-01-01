@@ -1,0 +1,39 @@
+.brand>span:last-child{font-size:19px}
+.themegrid{grid-template-columns:repeat(6,1fr)}
+.trackTabs{align-items:center}
+#openTracks{flex:0 1 auto}
+#desk,#findAction,#rackButton{font-size:11px;gap:6px;flex-shrink:0;height:29px;padding:0 8px;margin-bottom:4px}
+#desk{margin-left:auto}
+#findAction{color:var(--green);border:1px solid var(--stroke)}
+@media(max-width:1260px){#desk span,#findAction span,#rackButton span{display:none}}
+@media(max-width:960px){#desk,#findAction,#rackButton{padding:0 3px}}
+.colorPick{width:32px;height:32px;border:2px solid var(--stroke);border-radius:50%}
+.colorPick:hover{outline:2px solid var(--green)}
+.finder,#pluginDesk,#rack{padding:14px 20px}
+.finder input{width:100%;margin-bottom:10px}
+#actionList,#dllResults,#rackScroll{overflow:auto;scrollbar-gutter:stable;max-height:48vh}
+#actionList button{width:100%;justify-content:flex-start;gap:10px;padding:0 12px;height:39px}
+#actionList .current,#actionList button:hover,.pinDll{color:var(--green);background:var(--tint)}
+#actionList small,#pluginDesk p,#pluginDesk small,#rack p{color:var(--dim);line-height:1.55;font-size:12px}
+#dllFilter{min-width:120px;flex:1}
+#dllResults{height:clamp(150px,36vh,335px);margin:10px 0;background:var(--bg);border-radius:9px;padding:5px}
+#dllResults .row{padding:4px 8px;border-bottom:1px solid var(--stroke)}
+.openDll{flex:1;min-width:0;height:54px;text-align:left;gap:12px}
+.openDll span,.openDll small{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinDll{font-size:19px}
+#dllFolders{display:flex;flex-wrap:wrap;gap:6px}
+#dllFolders button{height:24px;color:var(--green);font-size:12px;margin-top:8px}
+.dllEmpty{padding:40px 22px;max-width:415px;text-align:center;margin:auto}
+#dialog:has(#rack){width:min(1060px,96vw)}
+#rackScroll{margin-top:16px;background:var(--bg);padding:10px;border-radius:12px}
+.rackRow{display:grid;grid-template-columns:122px 108px repeat(var(--steps),minmax(19px,1fr));gap:4px;align-items:center;padding:4px 0}
+.rackRow .rackName{border-left:3px solid var(--tc);background:var(--surface);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;display:block;text-align:left;padding-left:9px}
+.rackRow select:disabled{appearance:none;opacity:1;color:var(--dim);background:transparent;border:0}.rackRow select{min-width:0;padding:4px;font-size:12px}
+.rackRow [data-hitstep]{height:32px;border-radius:5px;padding:0;background:var(--surface);border:1px solid var(--stroke)}
+.rackRow [data-hitstep]:nth-child(8n+7),.rackRow [data-hitstep]:nth-child(8n+8),.rackRow [data-hitstep]:nth-child(8n+9),.rackRow [data-hitstep]:nth-child(8n+10){background:color-mix(in srgb,var(--stroke),var(--surface))}
+#rack .filled{background:color-mix(in srgb,var(--tc) var(--vel),var(--surface));border-color:var(--tc)}
+#rack .playing,#rack [data-hitstep]:hover{outline:2px solid var(--green);outline-offset:0}
+#rackBar{min-width:48px;text-align:center}
+#rack .row{flex-wrap:wrap}
+#ofLane{min-width:136px}
+#fxPreset{max-width:160px}

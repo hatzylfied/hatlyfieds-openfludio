@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>5.0.0</Version>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RootNamespace>Forma</RootNamespace>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <ApplicationIcon>forma.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefineConstants Condition="'$(VerifyForma)'=='true'">$(DefineConstants);FORMA_VERIFY</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Lite)'=='true'">
+    <AssemblyName>OpenFludioLite</AssemblyName>
+    <DefineConstants>$(DefineConstants);LITE_EDITION</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <EmbeddedResource Include="web/*" />
+    <EmbeddedResource Include="Packs/*" Condition="'$(Lite)'!='true'" />
+  </ItemGroup>
+</Project>

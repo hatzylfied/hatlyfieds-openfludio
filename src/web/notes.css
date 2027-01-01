@@ -1,0 +1,57 @@
+#toolbar #noteProps{color:var(--green);gap:5px}
+.noteTools .actionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.noteTools>.row{flex-wrap:wrap}
+.noteTools input[type=checkbox]{flex-shrink:0}
+.noteTools label{white-space:nowrap}
+#arpPanel{padding:10px 24px 24px}
+#arpPanel p{color:var(--dim);margin:0 0 16px}
+#arpPanel .exprGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#arpPanel .exprGrid label{display:grid;gap:6px;color:var(--dim)}
+#arpPanel .exprGrid select{height:36px;padding:0 10px}
+#arpPreview{display:flex;gap:3px;align-items:center;justify-content:center;position:relative;background:var(--bg);height:140px;border-radius:10px;margin:16px 0;padding:0 10px}
+#arpPreview i{flex:1;position:relative;height:100%;max-width:90px}
+#arpPreview i:before{content:'';position:absolute;bottom:calc(var(--at) - 5px);height:10px;width:var(--gate);background:var(--note);box-shadow:0 1px 14px color-mix(in srgb,var(--note) 24%,transparent);border-radius:3px}
+#arpGate{width:35%}
+#arpCount{font-variant-numeric:tabular-nums}
+@media(max-height:700px){.noteTools .actionGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#dialog:has(#expr){width:min(670px,94vw)}
+#expr{padding:10px 22px;display:grid;gap:14px;color:var(--text);font-size:12px}
+#expr .exprHead{display:flex;align-items:center;gap:16px;padding:13px 15px;border-radius:10px;background:color-mix(in srgb,var(--note) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--note) 35%,transparent)}
+#expr .exprHead b{font-size:24px;color:var(--text);font-weight:750;letter-spacing:-.7px;min-width:52px}
+#exprTime{color:var(--dim);font-variant-numeric:tabular-nums}
+#expr .exprHits{display:flex;flex:1;align-items:center;gap:3px}
+#expr .exprHits.muted{opacity:.25}
+#expr .exprHits i{display:block;position:relative;flex:1;height:14px;background:color-mix(in srgb,var(--note) 18%,transparent);border-radius:3px}
+#expr .exprHits i::before{content:"";display:block;width:var(--gate);height:100%;background:var(--note);opacity:var(--level);border-radius:3px;box-shadow:0 2px 12px color-mix(in srgb,var(--note) 14%,transparent)}
+#expr .exprGrid{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:14px}
+#expr .exprGrid label{display:grid;gap:6px;color:var(--dim);font-weight:600;min-width:0}
+#expr .exprGrid select,#expr .exprStep,#expr .exprN{height:34px;background:var(--bg);border:1px solid var(--stroke);border-radius:7px;min-width:0}
+#expr .exprStep{display:flex;align-items:center}
+#expr .exprStep input{flex:1;min-width:0;width:10px;text-align:center;background:transparent;border:0}
+#expr .exprStep button{width:29px;min-width:29px;height:29px;padding:0;font-size:16px}
+#expr .exprStep:focus-within,#expr .exprN:focus{border-color:var(--green)}
+#expr input[type=number]{color:var(--text);font:500 12px Consolas,monospace;text-align:center}
+#expr input[type=number]:invalid{color:#f67373}
+#expr .exprFields{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--stroke);gap:1px;border-radius:10px;overflow:hidden;background:var(--stroke)}
+#expr .exprField{display:grid;grid-template-columns:94px minmax(30px,1fr) 49px;align-items:center;column-gap:12px;padding:11px 14px;background:var(--surface)}
+#expr .exprName{display:flex;align-items:baseline;gap:4px;font-weight:600}
+#expr .exprName small{color:var(--dim);font-size:10px}
+#expr .exprField.edited label{color:var(--green)}
+#expr .exprN{width:100%;height:28px;padding:2px}
+#expr input[type=range]{width:100%;min-width:0}
+#expr .exprStrip{display:flex;align-items:center;gap:8px;color:var(--dim)}
+#expr .exprStrip button{height:23px;width:23px;min-width:23px;min-height:23px;flex-shrink:0;background:var(--swatch);color:#152022;padding:0;border-radius:50%;border:2px solid var(--panel);font-weight:bold;font-size:14px}
+#expr .exprStrip button[aria-pressed=true]{outline:1.6px solid var(--text)}
+#expr .exprStrip label{display:flex;gap:6px;align-items:center}
+#expr input[type=checkbox]{accent-color:var(--green)}
+#expr p{font-size:12px;margin:0 0 6px;line-height:1.5;color:var(--dim)}
+@media(max-width:1290px){#noteProps span{display:none}}
+@media(max-width:1060px){#toolbar #noteProps{min-width:22px;padding:0 2px}}
+@media(max-height:700px){#expr{padding:5px 16px;gap:10px}#expr .exprHead{padding:8px 12px}#expr .exprField{padding:7px 12px}}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.quiet) #expr .exprHits i::before{transition:width .12s,background .16s}
+ :root:not(.quiet) #expr .exprStrip button{transition:scale .16s}
+ :root:not(.quiet) #expr .exprStrip button:hover{scale:1.13}
+ :root:not(.quiet) #expr .exprHead{animation:exprPop .22s ease-out}
+}
+@keyframes exprPop{from{transform:translateY(4px);opacity:.28}to{transform:none;opacity:1}}

@@ -1,0 +1,9 @@
+* text=auto
+*.wav binary
+*.flac binary
+*.ogg binary
+*.sf2 binary
+*.ico binary
+*.png binary
+*.ps1 text eol=crlf
+*.iss text eol=crlf
